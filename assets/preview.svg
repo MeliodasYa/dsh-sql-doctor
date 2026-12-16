@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340">
+  <rect width="880" height="340" rx="22" fill="#F5F5F7"/>
+  <rect x="20" y="20" width="840" height="54" rx="14" fill="#FFFFFF" stroke="#E5E5EA"/>
+  <rect x="36" y="33" width="28" height="28" rx="8" fill="#E4F8EB"/>
+  <text x="76" y="46" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#1D1D1F">SQL Doctor</text>
+  <text x="76" y="62" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#6E6E73">Zero-Token SQL Anti-Pattern, Loop N+1 &amp; Read-Only EXPLAIN Index Advisor</text>
+  <rect x="708" y="34" width="136" height="26" rx="13" fill="#0071E3"/>
+  <text x="776" y="51" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Scan Workspace SQL</text>
+
+  <rect x="20" y="88" width="200" height="74" rx="14" fill="#FFFFFF" stroke="#E5E5EA"/>
+  <text x="36" y="111" font-family="-apple-system, sans-serif" font-size="11" fill="#6E6E73">SQL Findings</text>
+  <text x="36" y="143" font-family="-apple-system, sans-serif" font-size="26" font-weight="700" fill="#C96A00">4</text>
+
+  <rect x="234" y="88" width="200" height="74" rx="14" fill="#FFFFFF" stroke="#E5E5EA"/>
+  <text x="250" y="111" font-family="-apple-system, sans-serif" font-size="11" fill="#6E6E73">Critical (Injection / No WHERE)</text>
+  <text x="250" y="143" font-family="-apple-system, sans-serif" font-size="26" font-weight="700" fill="#D70015">2</text>
+
+  <rect x="448" y="88" width="200" height="74" rx="14" fill="#FFFFFF" stroke="#E5E5EA"/>
+  <text x="464" y="111" font-family="-apple-system, sans-serif" font-size="11" fill="#6E6E73">Loop N+1 Queries</text>
+  <text x="464" y="143" font-family="-apple-system, sans-serif" font-size="26" font-weight="700" fill="#C96A00">1</text>
+
+  <rect x="662" y="88" width="198" height="74" rx="14" fill="#FFFFFF" stroke="#E5E5EA"/>
+  <text x="678" y="111" font-family="-apple-system, sans-serif" font-size="11" fill="#6E6E73">EXPLAIN Runtime</text>
+  <text x="678" y="143" font-family="-apple-system, sans-serif" font-size="20" font-weight="600" fill="#248A3D">node:sqlite RO</text>
+
+  <rect x="20" y="176" width="840" height="144" rx="14" fill="#FFFFFF" stroke="#E5E5EA"/>
+  <text x="38" y="203" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1D1D1F">EXPLAIN QUERY PLAN: SELECT id, amount FROM orders WHERE user_id = 1</text>
+  <rect x="698" y="186" width="144" height="22" rx="11" fill="#FFEBEA"/>
+  <text x="770" y="201" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#D70015">FULL TABLE SCAN</text>
+  <rect x="38" y="218" width="804" height="86" rx="10" fill="#F5F5F7"/>
+  <text x="52" y="244" font-family="ui-monospace, monospace" font-size="12" fill="#D70015">Plan Detail: SCAN orders (no usable index on orders.user_id)</text>
+  <text x="52" y="267" font-family="ui-monospace, monospace" font-size="12" fill="#248A3D">Suggested Index: CREATE INDEX IF NOT EXISTS idx_orders_user_id ON orders(user_id);</text>
+  <text x="52" y="290" font-family="-apple-system, sans-serif" font-size="11.5" fill="#6E6E73">Read-only guard: opens SQLite with { readOnly: true } and rejects non-SELECT statements.</text>
+</svg>
